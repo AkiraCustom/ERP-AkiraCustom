@@ -1,0 +1,20 @@
+VERSÃO 4 — GESTÃO DE PERSONALIZADOS
+
+Esta versão amplia os módulos e adota login individual com perfis ADMIN e OPERADOR. A autenticação é validada no Apps Script; o token de sessão expira após 6 horas.
+
+ATENÇÃO: faça uma cópia da planilha antes de atualizar. O Code.gs cria a aba Usuarios, se necessário. Não apaga nem recria as abas existentes. A função setupApi cria um administrador inicial apenas se Usuarios estiver sem usuários.
+
+INSTALAÇÃO / MIGRAÇÃO
+1) Faça backup da planilha Google.
+2) Abra Extensões > Apps Script e substitua Code.gs pelo arquivo deste pacote.
+3) Salve e execute setupApi(). Autorize.
+4) Veja Registro de execução: será exibido o e-mail admin@seudominio.com e uma senha temporária aleatória. Copie a senha para local seguro. A troca de senha deverá ser feita antes de liberar acesso à equipe.
+5) Implante > Gerenciar implantações > Editar > Nova versão > Implantar. Mantenha a URL /exec.
+6) Hospede os arquivos desta pasta em HTTPS (Netlify, GitHub Pages ou hospedagem própria). Abra o site hospedado, informe URL do Apps Script na aba Configuração, salve e saia/entre novamente.
+7) Entre com admin@seudominio.com e a senha temporária. Crie contas individuais para equipe na aba Usuários.
+
+IMPORTANTE SOBRE O ESCOPO
+O pacote contém formulários para os cadastros principais e estrutura de sincronização com as abas do modelo. Antes de uso operacional, teste em cópia: lançamento de pedidos, baixa de estoque, pagamentos e permissões. Nesta entrega, pedido reserva estoque e pagamento registra valores; a conclusão de pedido/baixa automatizada e edição avançada de registros ainda exigem validação adicional. Fotos são referenciadas por URL; upload de arquivos e armazenamento central de imagens não estão incluídos.
+
+SEGURANÇA E EQUIPE
+Cada pessoa deve ter seu próprio usuário. A senha inicial do administrador aparece somente no log da primeira configuração. Não publique o Code.gs com senhas. A URL do Apps Script pode ser pública, mas as ações de dados exigem sessão válida. Sessões ficam em cache e podem expirar; basta entrar novamente.
